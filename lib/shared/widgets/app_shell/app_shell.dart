@@ -6,6 +6,8 @@ import 'package:flutter_ioc/features/dieu_hanh/pages/dieu_hanh_view.dart';
 import 'package:flutter_ioc/features/dich_vu_cong/pages/dich_vu_cong_view.dart';
 import 'package:flutter_ioc/features/ca_nhan/pages/ca_nhan_view.dart';
 import 'package:flutter_ioc/features/cai_dat/pages/cai_dat_view.dart';
+import 'package:flutter_ioc/features/auth/providers/nguoi_dung_provider.dart';
+import 'package:flutter_ioc/features/dashboard/providers/tong_quan_provider.dart';
 import 'package:flutter_ioc/shared/providers/navigation_provider.dart';
 import 'package:flutter_ioc/shared/widgets/app_shell/app_header.dart';
 import 'package:flutter_ioc/shared/widgets/app_shell/app_footer.dart';
@@ -38,6 +40,15 @@ class _AppShellState extends ConsumerState<AppShell> {
     CaNhanView(),
     CaiDatView(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() async {
+      await ref.read(nguoiDungProvider.notifier).tai();
+      await ref.read(tongQuanProvider.notifier).tai();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

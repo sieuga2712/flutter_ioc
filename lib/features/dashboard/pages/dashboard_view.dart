@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_ioc/features/dashboard/pages/dashboard_controller.dart';
+import 'package:flutter_ioc/features/dashboard/providers/tong_quan_provider.dart';
 
 class DashboardView extends ConsumerWidget {
   const DashboardView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final danhSach = ref.watch(dashboardProvider);
+    final danhSach = ref.watch(tongQuanProvider);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),

@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_ioc/core/mock/du_lieu_gia.dart';
+import 'package:flutter_ioc/features/auth/services/nguoi_dung_service.dart';
+import 'package:flutter_ioc/features/dashboard/services/tong_quan_service.dart';
 
 class AuthState {
   final bool isLoading;
@@ -17,15 +20,16 @@ class AuthState {
 class AuthNotifier extends StateNotifier<AuthState> {
   AuthNotifier() : super(const AuthState());
 
-  static const _validUsername = 'admin';
-  static const _validPassword = '123456';
-
-  Future<bool> login(String username, String password) async {
+  Future<bool> login(String tenTaiKhoan, String matKhau) async {
     state = state.copyWith(isLoading: true);
 
     await Future.delayed(const Duration(milliseconds: 300));
 
-    if (username == _validUsername && password == _validPassword) {
+    if (DuLieuGia.taiKhoan[tenTaiKhoan] == matKhau) {
+      await Future.wait([
+        NguoiDungService.taiVaLuu(tenTaiKhoan),
+        TongQuanService.taiVaLuu(),
+      ]);
       state = state.copyWith(isLoading: false);
       return true;
     }

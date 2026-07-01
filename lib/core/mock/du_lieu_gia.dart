@@ -20,12 +20,4 @@ class DuLieuGia {
       'tenTat': 'B',
     },
   };
-
-  // Data trang Tổng quan
-  static const List<Map<String, String>> thongKeTongQuan = [
-    {'tieuDe': 'Doanh thu',      'giaTri': '12.5 tỷ', 'iconKey': 'attach_money'},
-    {'tieuDe': 'Người dùng',     'giaTri': '1,234',   'iconKey': 'people_outlined'},
-    {'tieuDe': 'Yêu cầu xử lý', 'giaTri': '56',      'iconKey': 'assignment_outlined'},
-    {'tieuDe': 'Thông báo',      'giaTri': '8',       'iconKey': 'notifications_outlined'},
-  ];
 }

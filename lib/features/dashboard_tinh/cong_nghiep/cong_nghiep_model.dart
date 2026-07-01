@@ -1,0 +1,3 @@
+class CongNghiepModel {
+  const CongNghiepModel();
+}

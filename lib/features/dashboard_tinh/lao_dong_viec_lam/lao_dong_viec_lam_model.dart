@@ -1,0 +1,3 @@
+class LaoDongViecLamModel {
+  const LaoDongViecLamModel();
+}

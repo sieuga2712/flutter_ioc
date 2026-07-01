@@ -1,0 +1,3 @@
+class NgoaiVuModel {
+  const NgoaiVuModel();
+}

@@ -1,7 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_ioc/core/mock/du_lieu_gia.dart';
+import 'package:flutter_ioc/core/network/api_endpoints.dart';
+import 'package:flutter_ioc/core/network/dio_client.dart';
+import 'package:flutter_ioc/features/auth/models/login_model.dart';
+import 'package:flutter_ioc/features/auth/models/switch_account_model.dart';
+import 'package:flutter_ioc/features/auth/services/menu_service.dart';
 import 'package:flutter_ioc/features/auth/services/nguoi_dung_service.dart';
-import 'package:flutter_ioc/features/dashboard/services/tong_quan_service.dart';
 
 class AuthState {
   final bool isLoading;
@@ -23,22 +27,43 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> login(String tenTaiKhoan, String matKhau) async {
     state = state.copyWith(isLoading: true);
 
-    await Future.delayed(const Duration(milliseconds: 300));
+    try {
+      // Bước 1: SSO login
+      final loginRes = await DioClient().dio.post(
+        ApiEndpoints.login,
+        data: {'username': tenTaiKhoan, 'password': matKhau},
+      );
+      final ketQuaDangNhap = KetQuaDangNhap.fromJson(
+        loginRes.data as Map<String, dynamic>,
+      );
+      final ssoToken = ketQuaDangNhap.ssoAccessToken;
 
-    if (DuLieuGia.taiKhoan[tenTaiKhoan] == matKhau) {
-      await Future.wait([
-        NguoiDungService.taiVaLuu(tenTaiKhoan),
-        TongQuanService.taiVaLuu(),
-      ]);
+      final macDinh = ketQuaDangNhap.accounts.firstWhere(
+        (a) => a.laMacDinh,
+        orElse: () => ketQuaDangNhap.accounts.first,
+      );
+
+      // Bước 2: Switch account → lấy access_token thật + thông tin user đầy đủ
+      final switchRes = await DioClient().dio.post(
+        ApiEndpoints.switch_account,
+        data: {'idTaiKhoan': macDinh.idTaiKhoan},
+        options: Options(headers: {'Authorization': 'Bearer $ssoToken'}),
+      );
+      final ketQuaChuyenTaiKhoan = KetQuaChuyenTaiKhoan.fromJson(
+        switchRes.data as Map<String, dynamic>,
+      );
+
+      await NguoiDungService.luuTuSwitchAccount(ketQuaChuyenTaiKhoan);
+      await MenuService.taiVaLuu();
+
       state = state.copyWith(isLoading: false);
       return true;
+    } on DioException catch (e) {
+      final msg = e.response?.data?['message'] as String? ??
+          'Đăng nhập thất bại. Vui lòng thử lại.';
+      state = state.copyWith(isLoading: false, errorMessage: msg);
+      return false;
     }
-
-    state = state.copyWith(
-      isLoading: false,
-      errorMessage: 'Tên đăng nhập hoặc mật khẩu không đúng',
-    );
-    return false;
   }
 }
 

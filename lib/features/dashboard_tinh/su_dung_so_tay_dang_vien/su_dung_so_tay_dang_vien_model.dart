@@ -1,0 +1,3 @@
+class SuDungSoTayDangVienModel {
+  const SuDungSoTayDangVienModel();
+}

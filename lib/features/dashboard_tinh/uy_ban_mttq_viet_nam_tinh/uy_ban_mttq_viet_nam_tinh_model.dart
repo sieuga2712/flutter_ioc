@@ -1,0 +1,3 @@
+class UyBanMttqVietNamTinhModel {
+  const UyBanMttqVietNamTinhModel();
+}

@@ -1,0 +1,3 @@
+class NqDhXivModel {
+  const NqDhXivModel();
+}

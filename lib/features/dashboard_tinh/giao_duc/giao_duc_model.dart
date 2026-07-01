@@ -1,0 +1,3 @@
+class GiaoDucModel {
+  const GiaoDucModel();
+}

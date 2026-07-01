@@ -1,0 +1,3 @@
+class DoanhNghiepModel {
+  const DoanhNghiepModel();
+}

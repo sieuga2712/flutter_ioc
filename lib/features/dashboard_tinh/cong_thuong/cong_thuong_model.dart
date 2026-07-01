@@ -1,0 +1,3 @@
+class CongThuongModel {
+  const CongThuongModel();
+}

@@ -1,0 +1,3 @@
+class DeAnQuanTrongModel {
+  const DeAnQuanTrongModel();
+}

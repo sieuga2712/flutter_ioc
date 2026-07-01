@@ -1,0 +1,3 @@
+class GrdpModel {
+  const GrdpModel();
+}

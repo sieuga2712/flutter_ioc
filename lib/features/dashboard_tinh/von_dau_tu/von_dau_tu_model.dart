@@ -1,0 +1,3 @@
+class VonDauTuModel {
+  const VonDauTuModel();
+}

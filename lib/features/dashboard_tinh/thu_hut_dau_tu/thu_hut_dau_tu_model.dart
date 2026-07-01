@@ -1,0 +1,3 @@
+class ThuHutDauTuModel {
+  const ThuHutDauTuModel();
+}

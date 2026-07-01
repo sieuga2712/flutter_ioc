@@ -1,0 +1,3 @@
+class CacCoQuanThuocTinhUyModel {
+  const CacCoQuanThuocTinhUyModel();
+}

@@ -1,0 +1,3 @@
+class ThongTinChungModel {
+  const ThongTinChungModel();
+}

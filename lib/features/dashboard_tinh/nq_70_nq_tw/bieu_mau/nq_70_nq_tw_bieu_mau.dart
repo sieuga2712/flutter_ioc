@@ -1,0 +1,1 @@
+// Bieu mau thong ke cho: NQ 70-NQ/TW

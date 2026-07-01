@@ -1,0 +1,3 @@
+class DichVuCongModel {
+  const DichVuCongModel();
+}

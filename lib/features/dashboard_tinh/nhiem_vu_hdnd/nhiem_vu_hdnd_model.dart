@@ -1,0 +1,3 @@
+class NhiemVuHdndModel {
+  const NhiemVuHdndModel();
+}

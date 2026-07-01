@@ -1,0 +1,3 @@
+class NhiemVuMttqModel {
+  const NhiemVuMttqModel();
+}

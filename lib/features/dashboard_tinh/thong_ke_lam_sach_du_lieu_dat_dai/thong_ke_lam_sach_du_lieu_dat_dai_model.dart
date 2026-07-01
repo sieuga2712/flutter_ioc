@@ -1,0 +1,3 @@
+class ThongKeLamSachDuLieuDatDaiModel {
+  const ThongKeLamSachDuLieuDatDaiModel();
+}

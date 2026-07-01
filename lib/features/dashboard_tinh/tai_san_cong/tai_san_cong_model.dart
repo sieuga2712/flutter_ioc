@@ -1,0 +1,3 @@
+class TaiSanCongModel {
+  const TaiSanCongModel();
+}

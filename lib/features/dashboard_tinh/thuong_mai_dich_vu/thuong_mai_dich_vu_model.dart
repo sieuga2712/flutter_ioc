@@ -1,0 +1,3 @@
+class ThuongMaiDichVuModel {
+  const ThuongMaiDichVuModel();
+}

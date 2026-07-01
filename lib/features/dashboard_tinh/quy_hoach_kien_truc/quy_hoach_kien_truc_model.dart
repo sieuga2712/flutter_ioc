@@ -1,0 +1,3 @@
+class QuyHoachKienTrucModel {
+  const QuyHoachKienTrucModel();
+}

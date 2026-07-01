@@ -1,0 +1,3 @@
+class VanHoaTheThaoDuLichModel {
+  const VanHoaTheThaoDuLichModel();
+}

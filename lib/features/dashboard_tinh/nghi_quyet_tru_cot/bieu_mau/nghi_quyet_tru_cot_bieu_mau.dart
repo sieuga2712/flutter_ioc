@@ -1,0 +1,1 @@
+// Bieu mau thong ke cho: Nghi quyet tru cot

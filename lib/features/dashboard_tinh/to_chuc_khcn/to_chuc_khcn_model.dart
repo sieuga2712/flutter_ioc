@@ -1,0 +1,3 @@
+class ToChucKhcnModel {
+  const ToChucKhcnModel();
+}

@@ -1,0 +1,3 @@
+class TangTruongModel {
+  const TangTruongModel();
+}

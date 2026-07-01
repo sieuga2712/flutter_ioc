@@ -1,0 +1,3 @@
+class NhaOXaHoiModel {
+  const NhaOXaHoiModel();
+}

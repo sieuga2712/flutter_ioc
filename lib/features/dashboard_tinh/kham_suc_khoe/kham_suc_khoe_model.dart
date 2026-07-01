@@ -1,0 +1,3 @@
+class KhamSucKhoeModel {
+  const KhamSucKhoeModel();
+}

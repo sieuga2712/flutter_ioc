@@ -6,11 +6,12 @@ class DioClient {
   factory DioClient() => _instance;
 
   late final Dio dio;
+  static const String url = 'https://iocapi.vnptphutho.vn/api';
 
   DioClient._internal() {
     dio = Dio(
       BaseOptions(
-        baseUrl: 'http://localhost:8080',
+        baseUrl: url,
         connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
       ),
@@ -19,6 +20,14 @@ class DioClient {
     if (kDebugMode) {
       dio.interceptors.add(_LogInterceptor());
     }
+  }
+
+  void setToken(String token) {
+    dio.options.headers['Authorization'] = 'Bearer $token';
+  }
+
+  void clearToken() {
+    dio.options.headers.remove('Authorization');
   }
 }
 

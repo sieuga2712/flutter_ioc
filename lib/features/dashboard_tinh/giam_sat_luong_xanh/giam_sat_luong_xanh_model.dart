@@ -1,0 +1,3 @@
+class GiamSatLuongXanhModel {
+  const GiamSatLuongXanhModel();
+}

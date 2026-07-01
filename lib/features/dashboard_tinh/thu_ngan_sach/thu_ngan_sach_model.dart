@@ -1,0 +1,3 @@
+class ThuNganSachModel {
+  const ThuNganSachModel();
+}

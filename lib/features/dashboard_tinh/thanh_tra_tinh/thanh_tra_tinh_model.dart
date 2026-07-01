@@ -1,0 +1,3 @@
+class ThanhTraTinhModel {
+  const ThanhTraTinhModel();
+}

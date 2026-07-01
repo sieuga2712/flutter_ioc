@@ -1,0 +1,3 @@
+class NhiemVuTinhUyModel {
+  const NhiemVuTinhUyModel();
+}

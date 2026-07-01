@@ -1,0 +1,3 @@
+class NghiQuyetTruCotModel {
+  const NghiQuyetTruCotModel();
+}

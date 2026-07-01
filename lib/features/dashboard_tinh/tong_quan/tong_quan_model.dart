@@ -1,0 +1,3 @@
+class TongQuanModel {
+  const TongQuanModel();
+}

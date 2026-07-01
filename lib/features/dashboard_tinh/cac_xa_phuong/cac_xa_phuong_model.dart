@@ -1,0 +1,3 @@
+class CacXaPhuongModel {
+  const CacXaPhuongModel();
+}

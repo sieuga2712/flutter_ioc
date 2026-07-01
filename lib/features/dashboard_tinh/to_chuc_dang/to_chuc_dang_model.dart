@@ -1,0 +1,3 @@
+class ToChucDangModel {
+  const ToChucDangModel();
+}

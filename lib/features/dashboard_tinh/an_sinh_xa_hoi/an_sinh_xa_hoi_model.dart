@@ -1,0 +1,3 @@
+class AnSinhXaHoiModel {
+  const AnSinhXaHoiModel();
+}

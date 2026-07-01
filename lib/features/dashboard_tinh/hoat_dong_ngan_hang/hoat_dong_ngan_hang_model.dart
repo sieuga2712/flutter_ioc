@@ -1,0 +1,3 @@
+class HoatDongNganHangModel {
+  const HoatDongNganHangModel();
+}

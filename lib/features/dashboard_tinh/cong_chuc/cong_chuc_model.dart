@@ -1,0 +1,3 @@
+class CongChucModel {
+  const CongChucModel();
+}

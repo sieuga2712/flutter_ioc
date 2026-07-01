@@ -1,0 +1,3 @@
+class KhoaHocCongNgheModel {
+  const KhoaHocCongNgheModel();
+}

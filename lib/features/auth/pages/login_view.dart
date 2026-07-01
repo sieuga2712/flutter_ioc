@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_ioc/core/storage/local_storage.dart';
 import 'package:flutter_ioc/features/auth/providers/auth_provider.dart';
 
 class LoginView extends ConsumerStatefulWidget {
@@ -13,7 +14,26 @@ class LoginView extends ConsumerStatefulWidget {
 class _LoginViewState extends ConsumerState<LoginView> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
-  
+  bool _ghiNho = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadGhiNho();
+  }
+
+  Future<void> _loadGhiNho() async {
+    final ghiNho = await LocalStorage.layGhiNho();
+    if (!mounted) return;
+    if (ghiNho) {
+      final ten = await LocalStorage.layTenDaNhap();
+      if (!mounted) return;
+      setState(() {
+        _ghiNho = true;
+        _usernameController.text = ten ?? '';
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -21,14 +41,6 @@ class _LoginViewState extends ConsumerState<LoginView> {
     _passwordController.dispose();
     super.dispose();
   }
-   @override
-  void initState() {
-    super.initState();
-
-    _usernameController.text = "admin";
-    _passwordController.text = "123456";
-  }
-
 
   Future<void> _onLoginPressed() async {
     final success = await ref.read(authProvider.notifier).login(
@@ -36,8 +48,16 @@ class _LoginViewState extends ConsumerState<LoginView> {
           _passwordController.text.trim(),
         );
 
-    if (success && mounted) {
-      context.go('/home');
+    if (!mounted) return;
+
+    if (success) {
+      await LocalStorage.saveGhiNho(_ghiNho);
+      if (_ghiNho) {
+        await LocalStorage.saveTenDaNhap(_usernameController.text.trim());
+      } else {
+        await LocalStorage.xoaTenDaNhap();
+      }
+      if (mounted) context.go('/home');
     }
   }
 
@@ -71,7 +91,17 @@ class _LoginViewState extends ConsumerState<LoginView> {
               obscureText: true,
               decoration: const InputDecoration(labelText: 'Mật khẩu'),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Checkbox(
+                  value: _ghiNho,
+                  onChanged: (v) => setState(() => _ghiNho = v ?? false),
+                ),
+                const Text('Ghi nhớ đăng nhập'),
+              ],
+            ),
+            const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

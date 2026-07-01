@@ -1,0 +1,3 @@
+class YTeModel {
+  const YTeModel();
+}

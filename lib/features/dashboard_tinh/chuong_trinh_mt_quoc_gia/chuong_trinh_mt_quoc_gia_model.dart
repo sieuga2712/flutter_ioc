@@ -1,0 +1,3 @@
+class ChuongTrinhMtQuocGiaModel {
+  const ChuongTrinhMtQuocGiaModel();
+}

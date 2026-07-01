@@ -1,0 +1,3 @@
+class DuAnTrongDiemModel {
+  const DuAnTrongDiemModel();
+}

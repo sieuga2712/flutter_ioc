@@ -1,0 +1,3 @@
+class TuPhapModel {
+  const TuPhapModel();
+}

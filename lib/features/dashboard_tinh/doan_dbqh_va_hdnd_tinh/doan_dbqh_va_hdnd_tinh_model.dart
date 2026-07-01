@@ -1,0 +1,3 @@
+class DoanDbqhVaHdndTinhModel {
+  const DoanDbqhVaHdndTinhModel();
+}

@@ -1,0 +1,3 @@
+class DangVienModel {
+  const DangVienModel();
+}

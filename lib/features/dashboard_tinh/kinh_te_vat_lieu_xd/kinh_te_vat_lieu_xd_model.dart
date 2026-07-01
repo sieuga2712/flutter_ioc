@@ -1,0 +1,3 @@
+class KinhTeVatLieuXdModel {
+  const KinhTeVatLieuXdModel();
+}
